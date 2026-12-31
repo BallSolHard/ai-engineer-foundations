@@ -1,0 +1,41 @@
+# Plan C
+# The pull request says: "Small network change so I can test Phoenix from home"
+# This is a real plan for Phoenix. Read it, then answer in answers.json.
+
+  # aws_security_group.app will be updated in-place
+  ~ resource "aws_security_group" "app" {
+        id                     = "sg-bcc4a49c134cf9c6a"
+      ~ ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = ""
+              - from_port        = 3000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-ea23cacb0904b4cc6",
+                ]
+              - self             = false
+              - to_port          = 3000
+            },
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = ""
+              + from_port        = 3000
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 3000
+            },
+        ]
+        name                   = "phoenix-app"
+        tags                   = {}
+        # (8 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.

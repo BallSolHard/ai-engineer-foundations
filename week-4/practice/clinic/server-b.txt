@@ -1,0 +1,19 @@
+$ uptime
+ 09:31:55 up 12 days,  load average: 3.12, 2.98, 3.05
+
+$ nproc
+8
+
+$ free -m
+        total    used    free   buff/cache   available
+Mem:    15800    8900     210         6690        6410
+
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  100G   37G   63G  37% /
+
+$ curl -s -w " %{time_total}s\n" localhost:3000/health
+{"ok":true} 0.021s
+
+$ curl -s -w " %{time_total}s\n" http://10.0.2.15:3000/health        # from another machine
+{"ok":true} 0.024s

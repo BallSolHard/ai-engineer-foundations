@@ -1,0 +1,45 @@
+{
+  "name": "ai-engineer-foundations",
+  "private": true,
+  "homepage": "https://ai-engineer-academy-amber.vercel.app",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "doctor": "bash tools/doctor.sh",
+    "company": "node --disable-warning=ExperimentalWarning company/server.ts",
+
+    "start": "node --disable-warning=ExperimentalWarning phoenix/server.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test phoenix/tests/*.test.ts",
+    "reset": "node --disable-warning=ExperimentalWarning phoenix/reset.ts",
+
+    "ticket": "node tools/ticket.mjs",
+    "check": "node --disable-warning=ExperimentalWarning tools/check.mjs",
+    "stuck": "node tools/stuck.mjs",
+    "done": "node --disable-warning=ExperimentalWarning tools/done.mjs",
+    "practice": "node --disable-warning=ExperimentalWarning tools/practice.ts",
+    "review": "node tools/review.mts",
+
+    "crowd": "node --disable-warning=ExperimentalWarning week-3/crowd/run.ts",
+    "prove": "node aws/prove.mjs",
+    "look": "node aws/look.ts",
+    "design": "node week-3/design/page.ts",
+    "change-request": "node week-3/practice/defend/change-request.ts",
+    "draw": "node week-3/practice/drawings/draw.ts",
+
+    "cluster": "node --disable-warning=ExperimentalWarning week-4/cluster/run.ts",
+    "incident": "node --disable-warning=ExperimentalWarning week-4/cluster/run.ts --incident",
+    "status": "node week-4/cluster/control.ts status",
+    "stop-copy": "node week-4/cluster/control.ts stop",
+    "release": "node week-4/cluster/control.ts release",
+    "restore": "node --disable-warning=ExperimentalWarning week-4/incident/restore.ts",
+    "load": "node --disable-warning=ExperimentalWarning week-4/practice/load/run.ts",
+    "slo": "node --disable-warning=ExperimentalWarning week-4/practice/slo/run.ts",
+    "alarm": "node week-4/incident/evening.ts",
+    "aws:send": "node aws/send.mjs",
+    "aws:clean": "node aws/clean.mjs",
+    "aws:up": "node aws/up.mjs",
+    "aws:stop-copy": "node aws/stop-copy.mjs",
+    "aws:down": "node aws/down.mjs",
+    "aws:leftovers": "bash aws/leftovers.sh"
+  }
+}

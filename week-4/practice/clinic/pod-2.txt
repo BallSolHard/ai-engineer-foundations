@@ -1,0 +1,15 @@
+$ kubectl get pods
+NAME                       READY   STATUS             RESTARTS        AGE
+phoenix-7f4b9c6d5-k8m2p    0/1     CrashLoopBackOff   9 (2m41s ago)   24m
+
+$ kubectl describe pod phoenix-7f4b9c6d5-k8m2p
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+
+$ kubectl logs phoenix-7f4b9c6d5-k8m2p
+Phoenix is starting
+
+$ kubectl logs phoenix-7f4b9c6d5-k8m2p --previous
+Phoenix is starting
+Error: TABLE_NAME is not set. Phoenix doesn't know where to save sessions.

@@ -1,0 +1,19 @@
+{
+  "title": "Where everything lives",
+  "pieces": {
+    "Learner":       { "is": "Person" },
+    "CloudFront":    { "is": "CloudFront",    "in": "public", "zones": ["a"] },
+    "Load balancer": { "is": "Load balancer", "in": "public", "zones": ["a"] },
+    "Phoenix":       { "is": "Container",     "in": "app",    "zones": ["a"] },
+    "NAT gateway":   { "is": "NAT gateway",   "in": "app",    "zones": ["a"] },
+    "Database":      { "is": "RDS",           "in": "public", "zones": ["a"] },
+    "Notes bucket":  { "is": "S3",            "in": "data",   "zones": ["a"] }
+  },
+  "arrows": [
+    { "from": "Learner",       "to": "Load balancer", "carries": "a request" },
+    { "from": "Load balancer", "to": "CloudFront",    "carries": "a request" },
+    { "from": "CloudFront",    "to": "Phoenix",       "carries": "a request" },
+    { "from": "Phoenix",       "to": "Database",      "carries": "a saved session" },
+    { "from": "Phoenix",       "to": "Notes bucket",  "carries": "a file of notes" }
+  ]
+}

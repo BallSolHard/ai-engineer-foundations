@@ -1,0 +1,27 @@
+{
+  "vpc": "10.0.0.0/16",
+  "subnets": {
+    "public-a":  { "zone": "us-east-1a", "range": "10.0.0.0/24",  "routeTable": "public" },
+    "public-b":  { "zone": "us-east-1b", "range": "10.0.1.0/24",  "routeTable": "public" },
+    "app-a":     { "zone": "us-east-1a", "range": "10.0.10.0/24", "routeTable": "app" },
+    "app-b":     { "zone": "us-east-1b", "range": "10.0.11.0/24", "routeTable": "app" },
+    "private-data-a": { "zone": "us-east-1a", "range": "10.0.20.0/24", "routeTable": "public" },
+    "private-data-b": { "zone": "us-east-1b", "range": "10.0.11.0/24", "routeTable": "data" }
+  },
+  "routeTables": {
+    "public": { "10.0.0.0/16": "local", "0.0.0.0/0": "internet-gateway" },
+    "app":    { "10.0.0.0/16": "local" },
+    "data":   { "10.0.0.0/16": "local" }
+  },
+  "securityGroups": {
+    "load-balancer": [{ "port": 443,  "from": "0.0.0.0/0" }],
+    "app":           [{ "port": 3000, "from": "load-balancer" }],
+    "database":      [{ "port": 5432, "from": "0.0.0.0/0" }]
+  },
+  "parts": {
+    "load-balancer": { "subnets": ["public-a", "public-b"], "securityGroup": "load-balancer" },
+    "nat-gateway":   { "subnets": ["public-a", "public-b"] },
+    "app":           { "subnets": ["app-a", "app-b"], "securityGroup": "app" },
+    "database":      { "subnets": ["private-data-a", "private-data-b"], "securityGroup": "database" }
+  }
+}

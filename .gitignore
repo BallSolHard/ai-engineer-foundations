@@ -1,0 +1,29 @@
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+.env
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+# A real team saves this next one. Here, npm run aws:up makes it again every time.
+infra/phoenix/.terraform.lock.hcl
+*.tgz
+week-4/cluster/world/
+week-4/incident/world/
+review-*.txt
+stuck-*.txt
+
+# Your own notes and AWS details stay on your computer.
+my-notes/
+week-3/iam/real-policy.json
+week-3/iam/trust.json
+week-3/iam/note.txt
+week-3/by-hand/trust.json
+week-3/by-hand/policy.json
+infra/bucket/update.txt
+infra/bucket/replace.txt
+now.json
+next.json

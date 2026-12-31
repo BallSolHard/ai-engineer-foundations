@@ -1,0 +1,42 @@
+{
+  "nightly-report": {
+    "job": "Every night, one job writes a report for each school. It takes 40 minutes.",
+    "pick": "",
+    "because": ""
+  },
+  "small-photos": {
+    "job": "A learner uploads a photo of their homework. We make a small copy. It takes one second, and it happens about 300 times a day, at any time.",
+    "pick": "",
+    "because": ""
+  },
+  "three-teams": {
+    "job": "A quiz is marked, and three teams have to hear about it. Next month it might be four.",
+    "pick": "",
+    "because": ""
+  },
+  "in-order": {
+    "job": "A learner sends answers one after another. For each learner, they have to be handled in the order they were sent. Every time.",
+    "pick": "",
+    "because": ""
+  },
+  "new-questions": {
+    "job": "Teachers ask about this week's results. Nobody knows today what they'll ask next week.",
+    "pick": "",
+    "because": ""
+  },
+  "one-question": {
+    "job": "Where did this learner get to? It's always the same question, it's asked thousands of times a second at eight o'clock, and it has to come back in milliseconds. We can't lose it.",
+    "pick": "",
+    "because": ""
+  },
+  "three-years": {
+    "job": "How did every school do, in every subject, over the last three years? Somebody asks about twice a month, and it can't slow the learners down.",
+    "pick": "",
+    "because": ""
+  },
+  "seven-years": {
+    "job": "Exam recordings. We have to keep them for seven years, as cheaply as we can. If somebody ever needs one, tomorrow's fine.",
+    "pick": "",
+    "because": ""
+  }
+}

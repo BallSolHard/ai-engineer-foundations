@@ -1,0 +1,16 @@
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS       AGE
+phoenix-58d7f9b44-zx9lq    1/1     Running   14 (6m ago)    5h12m
+
+$ kubectl describe pod phoenix-58d7f9b44-zx9lq
+    Limits:
+      memory:  256Mi
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Thu, 07 Jan 2027 13:20:04 +0000
+      Finished:     Thu, 07 Jan 2027 13:41:50 +0000
+
+$ kubectl logs phoenix-58d7f9b44-zx9lq --previous
+{"time":"2027-01-07T13:41:47Z","path":"/api/sessions","status":201}
+{"time":"2027-01-07T13:41:49Z","path":"/api/me","status":200}

@@ -1,0 +1,19 @@
+{
+  "about": "On-demand prices in US dollars for US East (N. Virginia). Read in December 2026. Prices change, so check them before you quote them to anyone.",
+  "fargateVcpuHour": 0.04048,
+  "fargateGbHour": 0.004445,
+  "loadBalancerHour": 0.0225,
+  "loadBalancerUnitHour": 0.008,
+  "natGatewayHour": 0.045,
+  "natGatewayGb": 0.045,
+  "rdsSmallHour": 0.032,
+  "rdsSmallTwoZonesHour": 0.065,
+  "rdsDiskGbMonth": 0.115,
+  "rdsDiskTwoZonesGbMonth": 0.23,
+  "dynamodbMillionReads": 0.125,
+  "dynamodbMillionSaves": 0.625,
+  "dynamodbGbMonth": 0.25,
+  "dynamodbBackupGbMonth": 0.2,
+  "s3GbMonth": 0.023,
+  "kubernetesClusterHour": 0.1
+}

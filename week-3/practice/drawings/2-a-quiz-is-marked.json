@@ -1,0 +1,22 @@
+{
+  "title": "A quiz is marked, and three teams care",
+  "pieces": {
+    "Learner":       { "is": "Person" },
+    "Phoenix":       { "is": "Container", "in": "app", "zones": ["a", "b"] },
+    "Quiz queue":    { "is": "SQS",    "in": "region", "failedMessagesGoTo": "" },
+    "Text sender":   { "is": "Lambda", "in": "region" },
+    "Report maker":  { "is": "Lambda", "in": "region" },
+    "Teacher page":  { "is": "Lambda", "in": "region" },
+    "Video queue":   { "is": "SQS",    "in": "region", "failedMessagesGoTo": "" },
+    "Video checker": { "is": "Lambda", "in": "region" }
+  },
+  "arrows": [
+    { "from": "Learner",     "to": "Phoenix",       "carries": "a finished quiz, and a video", "megabytes": 40 },
+    { "from": "Phoenix",     "to": "Quiz queue",    "carries": "quiz 7731 was marked" },
+    { "from": "Quiz queue",  "to": "Text sender",   "carries": "quiz 7731 was marked" },
+    { "from": "Quiz queue",  "to": "Report maker",  "carries": "quiz 7731 was marked" },
+    { "from": "Quiz queue",  "to": "Teacher page",  "carries": "quiz 7731 was marked" },
+    { "from": "Phoenix",     "to": "Video queue",   "carries": "the whole video", "megabytes": 40 },
+    { "from": "Video queue", "to": "Video checker", "carries": "the whole video", "megabytes": 40 }
+  ]
+}

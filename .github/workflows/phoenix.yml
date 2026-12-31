@@ -1,0 +1,69 @@
+# The pipeline. GitHub reads this file and runs it for you, on its own computers.
+# Spaces matter in this file. Things that belong together line up.
+
+name: Phoenix
+
+# When does it run?
+on:
+  pull_request:
+    paths: ["phoenix/**", "infra/release.sh", ".github/workflows/phoenix.yml"]
+  push:
+    branches: [main]
+    paths: ["phoenix/**", "infra/release.sh", ".github/workflows/phoenix.yml"]
+  workflow_dispatch: # adds a "Run workflow" button
+
+# What do the jobs need to do on GitHub? Reading the code is enough.
+permissions:
+  contents: read
+
+jobs:
+  # Job 1: is this change any good?
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: My repository's name for AWS
+        run: |
+          echo "repo:${{ github.repository_owner }}@${{ github.repository_owner_id }}/${{ github.event.repository.name }}@${{ github.repository_id }}"
+
+      # PHX-409: nothing in this job checks whether Phoenix works. Add a step here that runs the tests.
+
+  # Job 2: put it live. It only runs for main, and only once you've told GitHub about your AWS role (PHX-417).
+  release:
+    # PHX-409: this job doesn't wait for the test job. Add the line that makes it wait.
+    if: github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets this job prove to AWS which repository it is
+    concurrency: phoenix-release # one release at a time
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Borrow the AWS role for this release
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: us-east-1
+
+      - name: Sign in to the image store
+        id: store
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build Phoenix's image, and store it
+        env:
+          IMAGE: ${{ steps.store.outputs.registry }}/phoenix:${{ github.sha }}
+        run: |
+          if [ "$(aws ecr batch-get-image --repository-name phoenix --image-ids imageTag=${{ github.sha }} --query 'length(images)' --output text)" = "0" ]; then
+            docker build -t "$IMAGE" phoenix
+            docker push "$IMAGE"
+          else
+            echo "This exact version is already in the store."
+          fi
+
+      - name: Release it
+        run: ./infra/release.sh "${{ steps.store.outputs.registry }}/phoenix:${{ github.sha }}" "${GITHUB_SHA::7}" "${{ vars.PHOENIX_COPIES || 2 }}"

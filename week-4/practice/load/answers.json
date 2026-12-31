@@ -1,0 +1,14 @@
+{
+  "beforeYouRunIt": {
+    "reportsASecond": null
+  },
+  "afterYouRunIt": {
+    "whatChangedBetween30And40": "",
+    "whatHappenedAt60": ""
+  },
+  "forSunday": {
+    "oneCopyFilledTo60Percent": null,
+    "copiesWeNeed": null,
+    "howManyInEachOfThreeZones": null
+  }
+}

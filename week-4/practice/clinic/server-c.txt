@@ -1,0 +1,19 @@
+$ uptime
+ 18:02:40 up 9 days,  load average: 1.20, 1.61, 1.44
+
+$ free -m
+        total    used    free   buff/cache   available
+Mem:     3900    3640      90          170          60
+
+$ dmesg -T | tail -3
+[Thu Jan  7 17:20:11 2027] Out of memory: Killed process 2211 (node) total-vm:4112840kB
+[Thu Jan  7 17:41:37 2027] Out of memory: Killed process 2398 (node) total-vm:4098112kB
+[Thu Jan  7 18:01:09 2027] Out of memory: Killed process 2504 (node) total-vm:4120004kB
+
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   50G   19G   31G  38% /
+
+$ tail -2 /var/log/phoenix.log
+{"time":"2027-01-07T18:00:58Z","path":"/api/sessions","status":201}
+{"time":"2027-01-07T18:01:22Z","message":"Phoenix is starting"}

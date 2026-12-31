@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Sam",
+    "role": "Engineer, two years",
+    "about": "Writes most of the backend. Quick, friendly, and usually online late."
+  },
+  {
+    "name": "Mei",
+    "role": "Engineer, one year",
+    "about": "Looks after the page that learners see. Used to be a teacher."
+  },
+  {
+    "name": "Kwame",
+    "role": "Engineer, three years",
+    "about": "Knows the database better than anyone. Ask him anything about SQL."
+  },
+  {
+    "name": "YOUR NAME",
+    "role": "Engineer, first day",
+    "about": "WHAT YOU DID BEFORE THIS, IN ONE SENTENCE"
+  }
+]

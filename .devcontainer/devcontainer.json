@@ -1,0 +1,14 @@
+// A computer in your browser, for when your own one won't cooperate.
+// On GitHub: Code, then Codespaces, then Create codespace. It has everything that you need for Weeks 1 and 2.
+{
+  "name": "StudyTech AI",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": { "ghcr.io/devcontainers/features/github-cli:1": {} },
+  "forwardPorts": [3000, 4000, 4020],
+  "portsAttributes": {
+    "3000": { "label": "Phoenix" },
+    "4000": { "label": "The company site" },
+    "4020": { "label": "Your design, in Week 3" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "silent" }
+}

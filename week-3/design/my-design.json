@@ -1,0 +1,24 @@
+{
+  "title": "Phoenix on AWS, for 10,000 learners",
+
+  "region": "eu-west-1",
+  "runsOn": "Kubernetes",
+  "copies": 12,
+  "size": "large",
+  "backups": "every Sunday night",
+
+  "pieces": {
+    "Learner":       { "is": "Person" },
+    "Load balancer": { "is": "Load balancer", "in": "public", "zones": ["a"] },
+    "Phoenix":       { "is": "Container",     "in": "public", "zones": ["a"] },
+    "NAT gateway":   { "is": "NAT gateway",   "in": "public", "zones": ["a"] },
+    "Database":      { "is": "RDS",           "in": "public", "zones": ["a"] },
+    "Notes bucket":  { "is": "S3",            "in": "region" }
+  },
+
+  "arrows": [
+    { "from": "Learner", "to": "Phoenix",      "carries": "Save this session" },
+    { "from": "Phoenix", "to": "Database",     "carries": "The session" },
+    { "from": "Phoenix", "to": "Notes bucket", "carries": "The learner's notes" }
+  ]
+}

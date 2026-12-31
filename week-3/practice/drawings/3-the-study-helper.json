@@ -1,0 +1,19 @@
+{
+  "title": "The study helper answers a question",
+  "pieces": {
+    "Learner":       { "is": "Person" },
+    "CloudFront":    { "is": "CloudFront",    "in": "edge" },
+    "Load balancer": { "is": "Load balancer", "in": "public", "zones": ["a", "b"] },
+    "Phoenix":       { "is": "Container",     "in": "app",    "zones": ["a", "b"] },
+    "Database":      { "is": "RDS",           "in": "data",   "zones": ["a", "b"] },
+    "Notes bucket":  { "is": "S3",            "in": "region", "region": "us-east-1" },
+    "Notes search":  { "is": "OpenSearch",    "in": "region", "region": "eu-west-1" },
+    "The model":     { "is": "Bedrock",       "in": "region", "region": "us-east-1" }
+  },
+  "arrows": [
+    { "from": "Notes bucket", "to": "Notes search", "carries": "every learner's notes" },
+    { "from": "Learner",      "to": "The model",    "carries": "the question, and our secret key" },
+    { "from": "The model",    "to": "Database",     "carries": "any question it likes" },
+    { "from": "The model",    "to": "Learner",      "carries": "the answer" }
+  ]
+}

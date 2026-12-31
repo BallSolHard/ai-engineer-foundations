@@ -1,0 +1,5 @@
+# What stays out of the box.
+node_modules
+tests
+*.db*
+Dockerfile

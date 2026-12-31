@@ -1,0 +1,6 @@
+[
+  { "customer": "1042", "status": "scheduled", "day": "Thursday", "from": 9, "to": 12 },
+  { "customer": "1043", "status": "delivered", "day": "Tuesday", "from": 13, "to": 16 },
+  { "customer": "1044", "status": "missed", "day": "Wednesday", "from": 9, "to": 12 },
+  { "customer": "1045", "status": "scheduled", "day": "Friday", "from": 14, "to": 17 }
+]

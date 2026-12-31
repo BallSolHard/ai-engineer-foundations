@@ -1,0 +1,20 @@
+$ uptime
+ 11:47:20 up 2 days,  load average: 0.22, 0.25, 0.19
+
+$ free -m
+        total    used    free   buff/cache   available
+Mem:     7900    1980    3300         2620        5700
+
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   50G   12G   38G  24% /
+
+$ ss -ltnp
+State   Local Address:Port   Process
+LISTEN  0.0.0.0:3000         users:(("node",pid=1044))
+
+$ curl -s -w " %{time_total}s\n" localhost:3000/health
+{"ok":true} 0.018s
+
+$ curl -m 10 http://10.0.2.15:3000/health        # from another machine
+curl: (28) Connection timed out after 10001 milliseconds

@@ -1,0 +1,22 @@
+# Plan A
+# The pull request says: "Keep logs for longer, and make the alarm a bit more sensitive"
+# This is a real plan for Phoenix. Read it, then answer in answers.json.
+
+  # aws_cloudwatch_log_group.phoenix will be updated in-place
+  ~ resource "aws_cloudwatch_log_group" "phoenix" {
+        id                          = "/phoenix/app"
+        name                        = "/phoenix/app"
+      ~ retention_in_days           = 7 -> 30
+        tags                        = {}
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_metric_alarm.failed_saves will be updated in-place
+  ~ resource "aws_cloudwatch_metric_alarm" "failed_saves" {
+        id                        = "phoenix-learners-cant-save"
+        tags                      = {}
+      ~ threshold                 = 5 -> 3
+        # (18 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 2 to change, 0 to destroy.

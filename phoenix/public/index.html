@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phoenix by StudyTech AI</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside id="you">
+      <header>
+        <strong>Phoenix</strong>
+        <select id="learner" aria-label="Logged in as">
+          <option value="pass-amara">Amara</option>
+          <option value="pass-ben">Ben</option>
+          <option value="pass-chloe">Chloe</option>
+          <option value="pass-diego">Diego</option>
+          <option value="pass-esi">Esi</option>
+          <option value="pass-farah">Farah</option>
+          <option value="pass-grace">Grace</option>
+          <option value="pass-hugo">Hugo</option>
+        </select>
+      </header>
+
+      <form id="save">
+        <h2>Log a session</h2>
+        <input name="topic" aria-label="Topic" required placeholder="What did you study?" autocomplete="off" />
+        <div>
+          <input name="minutes" aria-label="Minutes" type="number" required value="25" />
+          <button>Save</button>
+        </div>
+        <p id="message" role="status"></p>
+      </form>
+
+      <h2>Your sessions</h2>
+      <ul id="sessions"></ul>
+    </aside>
+
+    <main>
+      <div id="top">
+        <div id="wing" aria-hidden="true"></div>
+        <p class="streak"><b id="streak">0</b> <span>day streak</span></p>
+        <p id="week"></p>
+      </div>
+      <h1 id="hello">Hello</h1>
+      <p id="welcome">Ready.</p>
+      <div id="talk" aria-live="polite"></div>
+      <form id="ask">
+        <input name="message" aria-label="Talk to Phoenix" placeholder="Tell Phoenix what you studied, or ask it something" autocomplete="off" />
+        <button aria-label="Send">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </form>
+      <div id="ideas">
+        <button type="button">What should I study tonight?</button>
+        <button type="button">I studied photosynthesis for 25 minutes</button>
+        <button type="button">What's my streak?</button>
+        <button type="button">How long have I studied this week?</button>
+      </div>
+    </main>
+
+    <section id="run" aria-label="What Phoenix is doing">
+      <h2 id="run-title">What it can use</h2>
+      <ol id="steps"></ol>
+      <p id="practice">This is the practice model. It's free, and it runs inside Phoenix.</p>
+      <p id="copy"></p>
+    </section>
+
+    <script src="/page.js" type="module"></script>
+    <script src="/agent.js" type="module"></script>
+  </body>
+</html>

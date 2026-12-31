@@ -1,0 +1,16 @@
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS   AGE
+phoenix-6c5d8b7f9-a1b2c    0/1     Running   0          18m
+phoenix-6c5d8b7f9-d3e4f    0/1     Running   0          18m
+
+$ kubectl describe pod phoenix-6c5d8b7f9-a1b2c
+    Readiness:      http-get http://:3000/healthz delay=5s timeout=1s period=10s #failure=3
+Events:
+  Warning  Unhealthy  2s (x108 over 18m)  kubelet  Readiness probe failed: HTTP probe failed with statuscode: 404
+
+$ kubectl logs phoenix-6c5d8b7f9-a1b2c
+Phoenix is ready on port 3000
+{"time":"2027-01-07T15:04:10Z","path":"/healthz","status":404}
+
+$ kubectl exec phoenix-6c5d8b7f9-a1b2c -- wget -qO- localhost:3000/health
+{"ok":true}

@@ -1,0 +1,17 @@
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS   AGE
+reports-6b9d4c7f8-q2w8n    0/1     Pending   0          26m
+
+$ kubectl describe pod reports-6b9d4c7f8-q2w8n
+    Requests:
+      cpu:     500m
+      memory:  12Gi
+Events:
+  Warning  FailedScheduling  26m   default-scheduler  0/4 nodes are available: 4 Insufficient memory.
+
+$ kubectl top nodes
+NAME       CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%
+node-1     310m         8%     3120Mi          21%
+node-2     280m         7%     2890Mi          19%
+node-3     450m         11%    4010Mi          27%
+node-4     300m         7%     3050Mi          20%

@@ -1,0 +1,10 @@
+{
+  "server-a": { "whatsWrong": "", "theLineThatProvesIt": "", "whatIdDoNext": "" },
+  "server-b": { "whatsWrong": "", "theLineThatProvesIt": "", "whatIdDoNext": "" },
+  "server-c": { "whatsWrong": "", "theLineThatProvesIt": "", "whatIdDoNext": "" },
+  "server-d": { "whatsWrong": "", "theLineThatProvesIt": "", "whatIdDoNext": "" },
+  "pod-1": { "whatsWrong": "", "theLineThatProvesIt": "", "whatIdDoNext": "" },
+  "pod-2": { "whatsWrong": "", "theLineThatProvesIt": "", "whatIdDoNext": "" },
+  "pod-3": { "whatsWrong": "", "theLineThatProvesIt": "", "whatIdDoNext": "" },
+  "pod-4": { "whatsWrong": "", "theLineThatProvesIt": "", "whatIdDoNext": "" }
+}

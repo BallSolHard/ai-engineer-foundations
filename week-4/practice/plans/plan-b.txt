@@ -1,0 +1,77 @@
+# Plan B
+# The pull request says: "Give the sessions table a clearer name"
+# This is a real plan for Phoenix. Read it, then answer in answers.json.
+
+  # aws_dynamodb_table.sessions must be replaced
+-/+ resource "aws_dynamodb_table" "sessions" {
+      ~ arn                         = "arn:aws:dynamodb:us-east-1:123456789012:table/phoenix-sessions" -> (known after apply)
+      - deletion_protection_enabled = false -> null
+      ~ id                          = "phoenix-sessions" -> (known after apply)
+      ~ name                        = "phoenix-sessions" -> "phoenix-study-sessions" # forces replacement
+      ~ read_capacity               = 0 -> (known after apply)
+      + stream_arn                  = (known after apply)
+      - stream_enabled              = false -> null
+      + stream_label                = (known after apply)
+      + stream_view_type            = (known after apply)
+      - table_class                 = "STANDARD" -> null
+      - tags                        = {} -> null
+      ~ write_capacity              = 0 -> (known after apply)
+        # (5 unchanged attributes hidden)
+
+        # (some lines that don't matter here have been left out)
+    }
+
+  # aws_ecs_task_definition.phoenix must be replaced
+-/+ resource "aws_ecs_task_definition" "phoenix" {
+      ~ arn                      = "arn:aws:ecs:us-east-1:123456789012:task-definition/phoenix:1" -> (known after apply)
+      ~ arn_without_revision     = "arn:aws:ecs:us-east-1:123456789012:task-definition/phoenix" -> (known after apply)
+      ~ container_definitions    = jsonencode(
+          ~ [
+              ~ {
+                  ~ environment      = [
+                      ~ {
+                            name  = "PHOENIX_TABLE"
+                          ~ value = "phoenix-sessions" -> "phoenix-study-sessions"
+                        },
+                        {
+                            name  = "RELEASE"
+                            value = "first"
+                        },
+                    ]
+                  - mountPoints      = []
+                    name             = "phoenix"
+                  - volumesFrom      = []
+                    # (4 unchanged attributes hidden)
+                },
+            ] # forces replacement
+        )
+      ~ enable_fault_injection   = false -> (known after apply)
+      ~ id                       = "phoenix" -> (known after apply)
+      ~ revision                 = 1 -> (known after apply)
+      - tags                     = {} -> null
+        # (11 unchanged attributes hidden)
+    }
+
+  # aws_iam_role_policy.app will be updated in-place
+  ~ resource "aws_iam_role_policy" "app" {
+        id     = "phoenix-app:read-and-save-sessions"
+        name   = "read-and-save-sessions"
+      ~ policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "dynamodb:Query",
+                          - "dynamodb:PutItem",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:dynamodb:us-east-1:123456789012:table/phoenix-sessions"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> (known after apply)
+        # (1 unchanged attribute hidden)
+    }
+
+Plan: 2 to add, 1 to change, 2 to destroy.
