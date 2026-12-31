@@ -41,6 +41,6 @@ check("This is your own copy of the code", Boolean(owner && me) && owner.toLower
 check("Your computer can send work to it", run("git", "push", "--dry-run", "origin", "HEAD").ok, "GitHub said no. Type gh auth setup-git, and then run this again. (This was only a rehearsal. Nothing was sent.)");
 
 console.log(allGood
-  ? "\n🎉 All green. This is the same setup that working engineers use. The check can't see Cursor, so open this folder in it, and see for yourself. Then go back to your list, and press \"I've done it\"."
+  ? "\n🎉 All green. This is the same setup that working engineers use. The check can't see Cursor, so open this folder in it, and see for yourself. Your next ticket's in week-1/tickets/sorry-we-missed-you.md."
   : "\nWork on the first ⬜, then run this again. Stuck for 15 minutes? Copy the whole message into the community, and ask.");
 process.exit(allGood ? 0 : 1);

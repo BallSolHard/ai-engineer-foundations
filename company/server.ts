@@ -1,4 +1,4 @@
-// StudyTech AI's own site: the team, Phoenix, how it's built, and the handbook. Your to-do list is online.
+// StudyTech AI's own site: the team, Phoenix, how it's built, and the handbook.
 // Start it from the top folder with: npm run company
 // StudyTech AI is made up for this course, and so are the people in it.
 

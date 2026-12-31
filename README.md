@@ -13,7 +13,7 @@ You join a company called **StudyTech AI**. It makes one thing: **Phoenix**, an 
 1. `npm run ticket 101` starts it. You get a clean branch, and it tells you what you're building.
 2. Read the ticket, and build it. The steps are there if you want them. If you don't need them, go straight from the goal.
 3. `npm run check 101` tells you what's left. When it's all green, it prints exactly what to type to send it in.
-4. Merge it. Then type `npm run done`, and it's ticked off your list.
+4. Merge it. Then type `git switch main` and `git pull`, and go back to the classroom for the next one.
 
 **Stuck for ten minutes?** `npm run stuck 101`. It writes a message for you, with your ticket, your code and the error in it. Paste that into any free AI chat, and it asks you questions until you're moving again.
 
@@ -73,7 +73,6 @@ Type them in the top folder. This one.
 | Type this | What it does |
 | --- | --- |
 | `npm start` | Starts Phoenix, at http://localhost:3000 |
-| `npm run done` | Finds everything that you've merged, and ticks it off your list in the app |
 | `npm run company` | Opens StudyTech AI's own site, at http://localhost:4000 |
 | `npm run ticket 101` | Starts a ticket |
 | `npm run check 101` | Checks it. On its own, `npm run check` lists them all |

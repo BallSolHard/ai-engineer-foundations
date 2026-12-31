@@ -34,7 +34,7 @@ function sendItIn() {
   const changed = git("status", "--porcelain");
   if (branch === "main" || !branch) {
     if (changed) console.log(`\nYou're on main. Move your work to its own branch first:  git switch -c ${branchOf(ticket)}`);
-    else console.log("\nIs it merged? Then tick it off your list:  npm run done");
+    else console.log("\nIs it merged? Then this one's finished. Go back to the classroom for the next one.");
     return;
   }
   const waiting = changed || git("log", "main..HEAD", "--oneline");
@@ -44,5 +44,5 @@ function sendItIn() {
   if (changed) console.log(`  git add -A\n  git commit -m "${title}"`);
   console.log(`  git push -u origin ${branch}\n  gh pr create --web\n`);
   console.log("In your pull request, say what was wrong and how you know it's fixed. Two sentences. Then merge it.\n");
-  console.log("When it's merged, type these. The last one ticks it off your list:\n\n  git switch main\n  git pull\n  npm run done");
+  console.log("When it's merged, bring it back to your computer:\n\n  git switch main\n  git pull");
 }

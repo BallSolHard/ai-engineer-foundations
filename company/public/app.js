@@ -1,5 +1,5 @@
 import { $, all, cap, esc, face, icon, obj, pic, pics, ring, sheet, toast } from './ui.js';
-import { blocks, byId, classroom, days, goals, guides, openWeeks, sample, skills, staff, tickets, todos, videos, words } from './data.js';
+import { blocks, byId, classroom, days, goals, guides, openWeeks, sample, skills, staff, tickets, todos, videos, words, code } from './data.js';
 import { day, email, hello, invite, signin } from './join.js';
 import { drawMap } from './map.js';
 import * as ai from './ai.js';
@@ -12,7 +12,7 @@ try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { /* First
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* A big photo might not fit. Nothing else depends on it. */ } };
 window.claude?.hot?.snapshot?.(() => S);
 
-// In the course repo, the same code runs on your laptop, but only as StudyTech AI's own site. Your list stays online.
+// In the course repo, the same code runs on your laptop, but only as StudyTech AI's own site.
 const local = Boolean(window.local), site = Boolean(window.site); // site: on the open web, where nobody can write back
 let git = { team: { people: [], problem: '' } };
 const readGit = async () => { try { git = await (await fetch('/api/live')).json(); } catch { /* It's been stopped. It carries on when you start it again. */ } };
@@ -70,7 +70,7 @@ function frame(page, crumbs = []) {
   const nav = (k, name, ic, n = '', c = '') => `<a class="nav ${c}" href="#${k}" ${k === here ? 'aria-current="page"' : ''}>${icon(ic, 18)}${name}${n ? `<span class="n" aria-label="${n} new">${n}</span>` : ''}</a>`;
   const all1 = Array.from({ length: openWeeks }, (_, i) => stepsIn(i + 1)).flat(), part = S.signed ? 5 / 12 : (all1.filter(ok).length / all1.length) * (openWeeks / 12);
   const company = (c) => [['people', 'Team', 'users-round'], ['product', 'Phoenix', 'bird'], ['architecture', 'Architecture', 'workflow'], ['handbook', 'Handbook', 'book-open']].map((x) => nav(...x, '', c)).join('');
-  $('#side').innerHTML = S.side === 'team' ? `<a class="brand" href="#team">AI Engineer Academy</a>${nav('team', 'Students', 'users-round')}` : local ? `<a class="brand" href="#people">StudyTech AI</a>${company('')}<div class="foot"><a class="nav" href="${online}" target="_blank" rel="noopener">${icon('square-check-big', 18)}Your list</a></div>` : `<a class="brand" href="#home">AI Engineer Academy</a>
+  $('#side').innerHTML = S.side === 'team' ? `<a class="brand" href="#team">AI Engineer Academy</a>${nav('team', 'Students', 'users-round')}` : local ? `<a class="brand" href="#people">StudyTech AI</a>${company('')}` : `<a class="brand" href="#home">AI Engineer Academy</a>
     <a class="prog" href="#home">${ring(part)}<span>AI Engineer on AWS<small>Week ${week()} of 12</small></span></a>
     ${nav('home', 'To do', 'square-check-big')}${nav('inbox', 'Inbox', 'inbox', unread())}
     ${S.accepted ? `<h2>StudyTech AI</h2>${company('big')}` : ''}
@@ -79,7 +79,7 @@ function frame(page, crumbs = []) {
   $('#top').innerHTML = `<nav aria-label="Where you are">${crumbs.map(([name, to], i) => `${i ? icon('chevron-right', 15) : ''}${to ? `<a href="#${to}">${esc(name)}</a>` : `<span>${esc(name)}</span>`}`).join('')}</nav>${S.side === 'student' && !local ? `<button class="btn w" id="askbtn">${icon('life-buoy', 16)}I’m stuck</button><a href="#profile" aria-label="Your profile">${face(me(), 32)}</a>` : ''}`;
   if ($('#askbtn')) $('#askbtn').onclick = stuck;
 }
-const skool = `https://www.skool.com/cloudengineeracademy/classroom/${classroom}`, community = 'https://www.skool.com/cloudengineeracademy', online = 'https://ai-engineer-academy-amber.vercel.app';
+const skool = `https://www.skool.com/cloudengineeracademy/classroom/${classroom}`, community = 'https://www.skool.com/cloudengineeracademy';
 
 // ── I'm stuck: three things to try, in order ──────────────────
 const cmd = (c) => `<button class="cmd" data-copy="${esc(c)}"><code>${esc(c)}</code>${icon('copy', 16)}</button>`;
@@ -186,7 +186,7 @@ async function lesson(n, i) {
     ${docCss}
   </style><div class="ls"><article>${s.guide ? '' : video ? `<a class="post" href="${skool}?md=${video}" target="_blank" rel="noopener" aria-label="Watch ${esc(nameOf(s))} on Skool"><img src="posters/${pics[s.name].s}.webp" alt="" width="1280" height="720"><span class="pl">${icon('play', 17)}Watch on Skool</span></a>` : `<div class="post"><img src="posters/${pics[s.name].s}.webp" alt="" width="1280" height="720"><span class="pl no">This video isn’t up yet</span></div>`}
   <div class="bar"><div><h1>${esc(nameOf(s))}</h1><p class="soft" style="margin-top:4px">${s.about ? `${esc(s.about)} ` : ''}${s.rec ? 'Pause it, and type what you see.' : ''}</p></div><div class="acts">${done ? `<button class="btn w" id="seen">${icon('check', 16)}Done</button><button class="btn" id="nx">What’s next?</button>` : `<button class="btn l" id="seen">${s.rec || s.guide ? 'I’ve done it' : 'I’ve watched it'}</button>`}</div></div>
-  <div id="qn"></div>${s.guide ? `<div class="doc">${guides[s.guide]}</div>` : `<div class="tabs" role="group" aria-label="Lesson">${[...(site ? [] : [['read', 'Read it instead']]), ['notes', 'Your notes']].map(([k, v]) => `<button data-r="${k}">${v}</button>`).join('')}</div><div id="body"></div>`}</article>
+  ${code && s.name === 'Your First Codebase' ? `<div class="qn" id="code"><b>Get your own copy of the code</b><p>On GitHub, press “Use this template”, then “Create a new repository”. Choose “Private”. You only do this once.</p><a class="btn" style="margin-top:16px" href="${code}" target="_blank" rel="noopener">Open the code</a></div>` : ''}<div id="qn"></div>${s.guide ? `<div class="doc">${guides[s.guide]}</div>` : `<div class="tabs" role="group" aria-label="Lesson">${[...(site ? [] : [['read', 'Read it instead']]), ['notes', 'Your notes']].map(([k, v]) => `<button data-r="${k}">${v}</button>`).join('')}</div><div id="body"></div>`}</article>
   <aside><h2 style="margin-bottom:8px">${esc(d.title)}</h2>${list.map((x) => `<a class="row" href="${linkOf(x)}" ${x.key === s.key ? 'aria-current="true"' : ''}><span class="thumb">${thumb(x)}</span><span class="t">${esc(nameOf(x))}<small>${kindOf(x)}</small></span>${ok(x) ? icon('check', 16) : ''}</a>`).join('')}</aside></div>`;
   const body = () => {
     if (s.guide) return;
@@ -298,7 +298,7 @@ function product() {
   <div class="page pr"><div class="head"><div><h1>Phoenix</h1><p class="lead">It’s an AI study coach. A learner tells it what they studied. It saves the work, counts how many days in a row they’ve done it, and tells them what to do next. This is the product that you work on.</p></div>${local ? '<a class="btn" href="http://localhost:3000" target="_blank" rel="noopener">Open your Phoenix</a>' : ''}</div>
   <figure><img src="phoenix.webp" width="1600" height="1000" alt="Phoenix. A learner’s streak in the middle, a box to talk to it, and a list of what the agent’s doing."></figure>
   <div class="g"><div><h3>400 learners</h3><p>Mostly 14 to 18, at home, between five and ten at night. It’s free for them. Schools pay.</p></div><div><h3>One server</h3><p>If it stops, Phoenix stops. You’ll fix that in Week 4.</p></div><div><h3>Four engineers</h3><p>Sam, Mei, Kwame, and now you.</p></div></div>
-  <h2>What learners have told us</h2><div class="rows">${said.map(([n, q, id]) => `<a class="row" ${local ? `href="${online}/#project-${id}" target="_blank" rel="noopener"` : `href="#project-${id}"`}>${face({ name: n }, 40)}<span class="t">“${esc(q)}”<small>${n}. It’s your project “${esc(byId(id).title)}”</small></span>${local ? '' : `<span class="st ${state(byId(id))}">${stateName[state(byId(id))]}</span>`}</a>`).join('')}</div></div>`;
+  <h2>What learners have told us</h2><div class="rows">${said.map(([n, q, id]) => `<${local ? 'div class="row"' : `a class="row" href="#project-${id}"`}>${face({ name: n }, 40)}<span class="t">“${esc(q)}”<small>${n}. It’s your project “${esc(byId(id).title)}”</small></span>${local ? '' : `<span class="st ${state(byId(id))}">${stateName[state(byId(id))]}</span>`}</${local ? 'div' : 'a'}>`).join('')}</div></div>`;
 }
 function people() {
   if (!S.accepted) return notYet();
@@ -310,7 +310,7 @@ function people() {
 const architecture = () => S.accepted ? drawMap(main) : notYet();
 function handbook() {
   if (!S.accepted) return notYet();
-  const how = [['Pick up a project', 'It’s the next thing on your list.'], ['See the problem yourself', 'Before you change anything.'], ['Build it', 'The smallest change that works.'], ['Check it', 'It tells you the next thing to do.'], ['Send it in', 'Say what was wrong, and how you know it’s fixed. Then merge it.'], ['Tick it off', 'npm run done does it for you.']];
+  const how = [['Pick up a project', 'It’s the next one in the classroom.'], ['See the problem yourself', 'Before you change anything.'], ['Build it', 'The smallest change that works.'], ['Check it', 'It tells you the next thing to do.'], ['Send it in', 'Say what was wrong, and how you know it’s fixed. Then merge it.'], ['Bring it home', 'git switch main, and then git pull.']];
   const rules = [['We never lose a learner’s work quietly', 'If we couldn’t save it, we say so.'], ['Learners only see their own work', 'What Ben studied is nobody else’s business.'], ['No passwords or keys', 'Not in the code, a chat, or a screenshot.'], ['Changes go through a pull request', 'All of them.'], ['If you break something, say so straight away', 'You won’t be in trouble. Hiding it is the only thing that gets people in trouble.']];
   main.innerHTML = `<style>.hb section{margin-bottom:46px}.hb h2{font-size:20px;margin-bottom:8px}.hb dl div{display:grid;grid-template-columns:240px 1fr;gap:4px 28px;padding:12px 0;border-top:1px solid var(--line)}.hb dl div:first-child{border:0}.hb dt{font-weight:500}.hb dd{color:var(--soft)}@media(max-width:640px){.hb dl div{grid-template-columns:1fr}}</style>
   <div class="page slim hb"><h1 style="margin-bottom:28px">Handbook</h1>${[['How a change gets in', how], ['Five things we don’t bend on', rules], ['Words we use', words]].map(([h, l]) => `<section><h2>${h}</h2><dl>${l.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`;

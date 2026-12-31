@@ -28,13 +28,12 @@ git push -u origin missed-delivery-message
 ```
 
 8. On your copy on GitHub, press **Compare & pull request**. Write two sentences: what was wrong, and how you know it's fixed. Then create it, read your own change once more, and merge it.
-9. Back in the terminal, type these. The last one ticks it off your list:
+9. Back in the terminal, bring your change home:
 
 ```
 cd ..
 git switch main
 git pull
-npm run done
 ```
 
 ## Why it works
@@ -45,4 +44,4 @@ You changed one line, and every customer who's missed a delivery sees it. You di
 
 **In a mess?** `git restore .` takes you back to the start. You can't break anything for good. **Stuck for ten minutes?** In the top folder, type `npm run stuck brightway`, and paste it into a free AI chat.
 
-**Next:** look at your list. There's something new on it.
+**Next:** Priyanka, the CTO of a company called StudyTech AI, has read your pull request. She'd like you to start. Open `week-1/tickets/first-day.md`.

@@ -7,6 +7,8 @@ export const videos = await (await fetch('videos.json')).json(); // Each lesson'
 export const guides = window.local ? {} : await (await fetch('guides.json')).json();
 export const classroom = 'b122e481'; // The course, on Skool
 export const openWeeks = 4; // Everything after this week is locked. Make it 12 to open all of it
+// The page on GitHub that students copy. While this is '', the button isn't shown. Turn it on once the code is public and it's a template: https://github.com/BallSolHard/ai-engineer-foundations
+export const code = '';
 
 // Things to do that aren't a lesson or a project. They turn up on the list when everything before them is done.
 // To add one: give it a name here, and put { "do": "its-name" } where it belongs in days.json.

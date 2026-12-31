@@ -28,7 +28,7 @@ npm run company
 6. Now tell Phoenix, "I studied photosynthesis for 25 minutes." Look at the panel on the right. It tells you which tool it picked, and which file did the work.
 7. That terminal's busy running Phoenix, so open a second one. Type `cd ~/ai-engineer-foundations`, and find that word: `grep -n "Ready" phoenix/public/index.html`
 8. Change that one word to one short sentence that tells Ben what to do first. Leave `id="welcome"` as it is. Save it, reload the page, and choose **Ben** again.
-9. `npm run check first-day`. When there's only one ⬜ left, it tells you how to send it in, and how to tick it off your list.
+9. `npm run check first-day`. When there's only one ⬜ left, it tells you how to send it in. Merge it, type `git switch main` and `git pull`, and that's Week 1 done.
 
 ## Why it works
 
